@@ -1,0 +1,10 @@
+{
+  "vocab_size": 14090,
+  "embedding_dim": 128,
+  "hidden_dim": 256,
+  "num_disaster_classes": 6,
+  "num_urgency_classes": 4,
+  "num_layers": 2,
+  "dropout": 0.3,
+  "max_seq_len": 128
+}

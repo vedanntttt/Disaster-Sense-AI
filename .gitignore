@@ -1,0 +1,15 @@
+.env
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+
+frontend/node_modules/
+frontend/build/
+
+logs/
+
+models/__pycache__/
+backend/__pycache__/
+models/saved/bert_model.pt

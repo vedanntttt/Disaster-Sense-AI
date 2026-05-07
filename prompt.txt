@@ -1,0 +1,98 @@
+Build a Deep Learning-based Real-Time Disaster Intelligence System using NLP.
+
+Project Name: DisasterSense AI
+
+Objective:
+Develop a system that detects disaster-related social media posts in real time, classifies disaster type and urgency level, extracts key entities (location, resources), triggers alerts, and stores only high-priority posts using selective persistence.
+
+Technical Requirements:
+
+1. Model Development (Offline Training)
+- Use Kaggle Disaster Tweets dataset for training.
+- Implement two models:
+    a) LSTM-based classifier
+    b) BERT-based classifier (Transformers library)
+- Perform multi-class classification:
+    - Disaster Types: Flood, Earthquake, Fire, Cyclone, Landslide, Non-disaster
+    - Urgency Levels: Low, Medium, High, Critical
+- Evaluate using:
+    - Accuracy
+    - Precision
+    - Recall
+    - F1 Score
+    - Confusion Matrix
+- Save trained model and tokenizer.
+
+2. Backend API (FastAPI)
+- Create prediction endpoint:
+    POST /predict
+- Input: Raw text
+- Output JSON:
+    {
+      disaster_type,
+      urgency,
+      confidence,
+      location,
+      resources
+    }
+- Load trained model for inference.
+- Ensure inference time < 2 seconds.
+
+3. Real-Time Data Pipeline
+- Integrate Twitter API to fetch posts periodically.
+- Implement continuous polling every 10 seconds.
+- Pass fetched text to prediction API.
+
+4. Stream Processing Layer
+- Process prediction in memory.
+- Trigger alert immediately if:
+    urgency == "Critical"
+- Update dashboard in real time.
+
+5. Selective Persistence (Filtering Before Storage)
+- Store post only if:
+    disaster_type != "Non-disaster"
+    AND urgency in ["High", "Critical"]
+    AND confidence > 0.80
+- Discard other posts.
+- Maintain aggregated statistics for dashboard.
+
+6. Database
+- Use PostgreSQL.
+- Store:
+    timestamp,
+    disaster_type,
+    urgency,
+    confidence,
+    location,
+    resources
+
+7. Dashboard (Frontend)
+- React + Tailwind.
+- Show:
+    - Live disaster feed
+    - Disaster type distribution chart
+    - Location heatmap
+    - Alert panel
+- Fetch data from backend API.
+- Auto-refresh every 5 seconds.
+
+8. Storage Optimization
+- Implement retention policy:
+    - Delete records older than 7 days.
+- Keep aggregated statistics permanently.
+
+9. Folder Structure
+- backend/
+- models/
+- frontend/
+- data/
+- scripts/
+
+10. Research Logging
+- Log inference time.
+- Log number of discarded posts.
+- Log storage reduction percentage.
+
+Follow clean architecture principles.
+Write modular, well-documented code.
